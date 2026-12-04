@@ -10,6 +10,7 @@ import (
 	"github.com/aralfaomega121-lab/BookManager/catalogo"
 	"github.com/aralfaomega121-lab/BookManager/lectura"
 	"github.com/aralfaomega121-lab/BookManager/libros"
+	"github.com/aralfaomega121-lab/BookManager/resumen"
 	"github.com/aralfaomega121-lab/BookManager/usuarios"
 )
 
@@ -24,9 +25,8 @@ func main() {
 		fmt.Println("3. Busqueda y catalogo")
 		fmt.Println("4. Lectura y descarga")
 		fmt.Println("5. Administracion")
+		fmt.Println("6. Resumen de registros")
 		fmt.Println("0. Salir")
-		fmt.Print("Seleccione una opcion: ")
-
 		if !lector.Scan() {
 			return
 		}
@@ -157,6 +157,16 @@ func main() {
 
 		case "5":
 			administracion.MostrarEstadisticas()
+		case "6":
+			fmt.Println("\n--- RESUMEN DE REGISTROS ---")
+
+			for _, libro := range libros.ObtenerLibros() {
+				resumen.MostrarResumen(libro)
+			}
+
+			for _, usuario := range usuarios.ObtenerUsuarios() {
+				resumen.MostrarResumen(usuario)
+			}
 
 		case "0":
 			fmt.Println("Gracias por utilizar BookManager.")

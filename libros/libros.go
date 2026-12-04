@@ -46,6 +46,11 @@ func (l Libro) Autor() string {
 	return l.autor
 }
 
+// Resumen devuelve la informacion principal del libro.
+func (l Libro) Resumen() string {
+	return fmt.Sprintf("Libro: %s | Autor: %s", l.Titulo(), l.Autor())
+}
+
 // NuevoLibro crea un libro y comprueba sus datos.
 func NuevoLibro(titulo, autor string) (*Libro, error) {
 	libro := &Libro{}
