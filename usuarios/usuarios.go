@@ -5,43 +5,69 @@ import (
 	"strings"
 )
 
-// Usuario representa a una persona registrada.
+// Usuario representa una persona registrada.
 type Usuario struct {
-	Nombre string
-	Correo string
+	nombre string
+	correo string
+}
+
+// Nombre permite consultar el nombre del usuario.
+func (u Usuario) Nombre() string {
+	return u.nombre
+}
+
+// SetNombre valida y modifica el nombre del usuario.
+func (u *Usuario) SetNombre(nuevo string) error {
+	nuevo = strings.TrimSpace(nuevo)
+
+	if nuevo == "" {
+		return fmt.Errorf("el nombre no puede estar vacio")
+	}
+
+	u.nombre = nuevo
+	return nil
+}
+
+// SetCorreo valida y modifica el correo del usuario.
+func (u *Usuario) SetCorreo(nuevo string) error {
+	nuevo = strings.TrimSpace(nuevo)
+
+	if nuevo == "" {
+		return fmt.Errorf("el correo no puede estar vacio")
+	}
+
+	if strings.Count(nuevo, "@") != 1 || strings.ContainsAny(nuevo, " \t") {
+		return fmt.Errorf("el formato del correo no es valido")
+	}
+
+	u.correo = nuevo
+	return nil
 }
 
 // Resumen devuelve la informacion principal del usuario.
 func (u Usuario) Resumen() string {
-	return fmt.Sprintf("Usuario: %s | Correo: %s", u.Nombre, u.Correo)
+	return fmt.Sprintf("Usuario: %s | Correo: %s", u.Nombre(), u.Correo())
 }
 
 // Lista de usuarios registrados.
 var listaUsuarios []Usuario
 
-// RegistrarUsuario agrega un usuario al sistema.
+// RegistrarUsuario agrega un usuario despues de validar sus datos.
 func RegistrarUsuario(nombre string, correo string) {
-	nombre = strings.TrimSpace(nombre)
-	correo = strings.TrimSpace(correo)
-
-	if nombre == "" || correo == "" {
-		fmt.Println("Debe ingresar nombre y correo.")
+	nuevo, err := NuevoUsuario(nombre, correo)
+	if err != nil {
+		fmt.Println("No se pudo registrar el usuario:", err)
 		return
 	}
 
 	for _, usuario := range listaUsuarios {
-		if strings.EqualFold(usuario.Correo, correo) {
+		if strings.EqualFold(usuario.Correo(), nuevo.Correo()) {
 			fmt.Println("Este correo ya esta registrado.")
 			return
 		}
 	}
 
-	nuevo := Usuario{
-		Nombre: nombre,
-		Correo: correo,
-	}
-
-	listaUsuarios = append(listaUsuarios, nuevo)
+	listaUsuarios = append(listaUsuarios, *nuevo)
 	fmt.Println("Usuario registrado correctamente.")
 }
 
@@ -56,7 +82,7 @@ func MostrarUsuarios() {
 
 	for i, usuario := range listaUsuarios {
 		fmt.Printf("%d. %s - %s\n",
-			i+1, usuario.Nombre, usuario.Correo)
+			i+1, usuario.Nombre(), usuario.Correo())
 	}
 }
 
@@ -70,4 +96,24 @@ func ObtenerUsuarios() []Usuario {
 	copia := make([]Usuario, len(listaUsuarios))
 	copy(copia, listaUsuarios)
 	return copia
+}
+
+// Correo permite consultar el correo del usuario.
+func (u Usuario) Correo() string {
+	return u.correo
+}
+
+// NuevoUsuario crea un usuario y valida sus datos.
+func NuevoUsuario(nombre, correo string) (*Usuario, error) {
+	usuario := &Usuario{}
+
+	if err := usuario.SetNombre(nombre); err != nil {
+		return nil, err
+	}
+
+	if err := usuario.SetCorreo(correo); err != nil {
+		return nil, err
+	}
+
+	return usuario, nil
 }
