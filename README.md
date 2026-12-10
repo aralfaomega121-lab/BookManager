@@ -108,3 +108,111 @@ Este proyecto me permitió comprender mejor cómo organizar un sistema en difere
 ## Repositorio
 
 https://github.com/aralfaomega121-lab/BookManager
+
+---
+
+# PROYECTO FINAL - UNIDAD 4
+
+## Datos académicos
+
+**Estudiante:** Irlanda Araceli Tipan Ailla
+
+**Universidad:** Universidad Internacional del Ecuador (UIDE)
+
+**Carrera:** Ingeniería en Ciberseguridad
+
+**Asignatura:** Programación Orientada a Objetos
+
+**Docente:** Ing. Carlos Andrés Arévalo Torres
+
+**Fecha:** Diciembre de 2026
+
+## Implementación de servicios web
+
+En esta etapa se amplió BookManager incorporando una API REST desarrollada en Go.
+
+El sistema conserva su menú de consola y ahora también permite registrar y consultar información mediante solicitudes HTTP y respuestas JSON.
+
+## Servicios web implementados
+
+| N.º | Método | Ruta | Funcionalidad |
+|---|---|---|---|
+| 1 | GET | /api/libros | Consultar todos los libros |
+| 2 | POST | /api/libros | Registrar un libro |
+| 3 | GET | /api/libros/buscar?titulo=texto | Buscar libros por título |
+| 4 | GET | /api/libros/{id} | Consultar un libro por posición |
+| 5 | POST | /api/usuarios | Registrar un usuario |
+| 6 | GET | /api/usuarios | Consultar usuarios |
+| 7 | GET | /api/estadisticas | Consultar cantidades registradas |
+| 8 | GET | /api/resumen | Consultar resúmenes de libros y usuarios |
+
+## Ejecución del servidor web
+
+Desde la carpeta principal de BookManager:
+
+go run ./cmd/web
+
+El servidor estará disponible en:
+
+http://127.0.0.1:8080
+
+## Tecnologías utilizadas
+
+- Go: lenguaje de programación.
+- net/http: implementación del servidor y rutas HTTP.
+- encoding/json: intercambio de información en JSON.
+- sync.RWMutex: protección de registros compartidos.
+- net/http/httptest: pruebas automatizadas HTTP.
+- Git y GitHub: control de versiones.
+
+## Concurrencia
+
+BookManager utiliza sync.RWMutex para coordinar el acceso a las listas de libros y usuarios desde los servicios web.
+
+Las consultas utilizan RLock y RUnlock, mientras que las operaciones de registro utilizan Lock y Unlock.
+
+Esta decisión permite proteger la información cuando el servidor atiende varias solicitudes simultáneas.
+
+## Pruebas automatizadas
+
+Se implementaron pruebas para comprobar:
+
+- La respuesta HTTP y el JSON de estadísticas.
+- El registro y consulta de libros.
+- Las respuestas de error HTTP 400, 404 y 405.
+- La ejecución concurrente de 20 registros y 20 consultas.
+
+Comandos utilizados:
+
+go test ./...
+
+go test ./cmd/web -v
+
+go test -race ./... -count=1
+
+Las pruebas realizadas finalizaron correctamente, sin advertencias de condiciones de carrera en las ejecuciones comprobadas.
+
+## Decisiones de diseño
+
+Se utilizaron slices porque permiten administrar listas de libros y usuarios cuyo tamaño puede cambiar.
+
+Se emplearon estructuras con campos encapsulados y métodos Getter y Setter para controlar el acceso a sus datos.
+
+Los métodos que modifican una estructura utilizan receptores por puntero cuando es necesario cambiar sus valores.
+
+Se conservó la interfaz Resumible, implementada por Libro y Usuario, para demostrar polimorfismo.
+
+Los servicios web se implementaron en un paquete separado para mantener el menú de consola y la API organizados.
+
+## Limitaciones actuales
+
+- Los registros permanecen temporalmente en memoria.
+- Al detener el programa, los registros no se conservan.
+- No se utiliza una base de datos.
+- La consulta de libros por ID utiliza su posición en la lista, no un identificador permanente.
+- El servidor está configurado para ejecutarse localmente.
+
+## Mejoras futuras
+
+Como ampliaciones del sistema se propone incorporar una base de datos, identificadores permanentes, autenticación de usuarios y una interfaz gráfica web.
+
