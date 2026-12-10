@@ -34,7 +34,7 @@ func escribirError(w http.ResponseWriter, codigo int, mensaje string) {
 	})
 }
 
-func main() {
+func nuevoServidor() http.Handler {
 	mux := http.NewServeMux()
 	var librosMu sync.RWMutex
 	var usuariosMu sync.RWMutex
@@ -281,6 +281,11 @@ func main() {
 		}
 	})
 
+	return mux
+}
+
+// main inicia el servidor web de BookManager.
+func main() {
 	log.Println("Servidor BookManager disponible en http://127.0.0.1:8080/api/libros")
-	log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
+	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nuevoServidor()))
 }
