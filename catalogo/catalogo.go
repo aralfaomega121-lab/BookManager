@@ -6,20 +6,17 @@ import (
 	"github.com/aralfaomega121-lab/BookManager/libros"
 )
 
-// BuscarPorTitulo permite encontrar libros
-// utilizando una palabra del titulo.
-func BuscarPorTitulo(texto string) []libros.Libro {
-	var resultados []libros.Libro
+// BuscarPorTitulo busca coincidencias dentro de una lista recibida como parametro.
+func BuscarPorTitulo(registrados []libros.Libro, texto string) []libros.Libro {
+	busqueda := strings.ToLower(strings.TrimSpace(texto))
+	resultados := make([]libros.Libro, 0)
 
-	// Obtener todos los libros registrados.
-	lista := libros.ObtenerLibros()
+	if busqueda == "" {
+		return resultados
+	}
 
-	// Revisar cada libro.
-	for _, libro := range lista {
-		titulo := strings.ToLower(libro.Titulo())
-		busqueda := strings.ToLower(texto)
-
-		if strings.Contains(titulo, busqueda) {
+	for _, libro := range registrados {
+		if strings.Contains(strings.ToLower(libro.Titulo()), busqueda) {
 			resultados = append(resultados, libro)
 		}
 	}

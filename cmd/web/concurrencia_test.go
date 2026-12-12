@@ -8,11 +8,13 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/aralfaomega121-lab/BookManager/repositorio"
 )
 
 // TestSolicitudesSimultaneas comprueba registros y consultas concurrentes.
 func TestSolicitudesSimultaneas(t *testing.T) {
-	servidor := nuevoServidor()
+	servidor := nuevoServidor(repositorio.NuevoRepositorio())
 	const cantidad = 20
 
 	// Obtenemos el numero inicial de libros.
